@@ -329,6 +329,33 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    .ext-link.primary {
+      background: #0284c7;
+      border-color: var(--accent);
+      color: #fff;
+    }
+
     .hint {
       font-size: 11px;
       color: var(--muted);
@@ -565,6 +592,10 @@
         : s.vwap_position === "below" ? "下回り（戻り売り注意）"
         : "付近（攻防中）";
 
+      const encodedCode = encodeURIComponent(String(s.code || ""));
+      const yahooUrl = `https://finance.yahoo.co.jp/quote/${encodedCode}.T`;
+      const kabutanUrl = `https://kabutan.jp/stock/?code=${encodedCode}`;
+
       const metricBlock = info ? `
         <div class="box">
           <div class="box-title">指標解説：${esc(info.label)}</div>
@@ -583,6 +614,10 @@
           <div class="kv"><div class="k">損切り目安（-0.4幅）</div><div class="v down">${fmtNum(s.stop_loss, 1)}円</div></div>
           <div class="kv"><div class="k">VWAP / 位置関係</div><div class="v">${fmtNum(s.vwap, 2)}円</div><div class="k">${esc(vwapLabel)}</div></div>
           <div class="kv"><div class="k">前日 高値 / 安値</div><div class="v">${fmtNum(s.prev_high, 1)} / ${fmtNum(s.prev_low, 1)}</div></div>
+        </div>
+        <div class="link-row">
+          <a class="ext-link primary" href="${esc(yahooUrl)}" target="_blank" rel="noopener noreferrer">Yahoo!ファイナンス</a>
+          <a class="ext-link" href="${esc(kabutanUrl)}" target="_blank" rel="noopener noreferrer">株探</a>
         </div>
         <div class="box">
           <div class="box-title">決算発表予定日</div>
