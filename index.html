@@ -81,6 +81,11 @@
     .search { width: 150px; }
     .btn { cursor: pointer; font-weight: 600; }
     .btn:active { transform: translateY(1px); }
+    .btn.mode-and {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--warn);
+      color: #fde68a;
+    }
 
     .filters {
       display: flex;
@@ -221,7 +226,7 @@
       position: fixed;
       top: 72px;
       right: 14px;
-      width: min(400px, calc(100vw - 24px));
+      width: min(410px, calc(100vw - 24px));
       max-height: calc(100dvh - 96px);
       background: var(--panel);
       border: 1px solid var(--accent);
@@ -292,7 +297,7 @@
 
     .box-title { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
 
-    .check-list { display: flex; flex-direction: column; gap: 6px; }
+    .check-list { display: flex; flex-direction: column; gap: 7px; }
     .check-item {
       display: flex;
       align-items: center;
@@ -300,6 +305,7 @@
       font-size: 12px;
       cursor: pointer;
       user-select: none;
+      width: 100%;
     }
 
     .override-row { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -357,6 +363,7 @@
       </div>
       <div class="controls">
         <input id="search" class="search" type="search" placeholder="銘柄名・コード検索" />
+        <button id="modeBtn" class="btn" type="button" title="複数条件の判定切替">OR</button>
         <button id="reloadBtn" class="btn" type="button">更新</button>
       </div>
     </header>
@@ -445,7 +452,8 @@
       stocks: [],
       updatedAt: "",
       nikkeiPct: null,
-      filter: "all",
+      filters: new Set(),
+      filterMode: "or",
       search: "",
       sortKey: "score",
       sortDir: -1,
@@ -478,7 +486,7 @@
       return { autoScore, manualScore, total, checks };
     }
 
-        function getMarkInfo(s, total) {
+    function getMarkInfo(s, total) {
       const override = state.markOverrides[s.code];
       const rankMap = { "◎": 4, "〇": 3, "△": 2, "×": 1 };
       const clsMap = { "◎": "mark-honmei", "〇": "mark-taikou", "△": "mark-renshita", "×": "mark-x" };
@@ -489,12 +497,12 @@
 
       const rsi = s.rsi_14 != null ? Number(s.rsi_14) : null;
 
-      // 安全装置（決算直前・RSI75以上は強制的に ×）
+      // 安全装置（決算5日以内・RSI 75以上は強制的に ×）
       if (s.earnings_warning || (rsi !== null && rsi >= 75)) {
         return { mark: "×", cls: "mark-x", rank: 1, overridden: false };
       }
 
-      // ご指定の基準（◎5点以上 / 〇4点 / △3点 / ×2点以下）
+      // 判定基準（◎5点以上 / 〇4点 / △3点 / ×2点以下）
       if (total >= 5) {
         return { mark: "◎", cls: "mark-honmei", rank: 4, overridden: false };
       }
@@ -535,11 +543,14 @@
           return { s, scoreInfo, markInfo };
         })
         .filter(({ s, markInfo }) => {
-          if (state.filter === "honmei_taikou") {
-            if (markInfo.mark !== "◎" && markInfo.mark !== "〇") return false;
-          } else if (state.filter !== "all") {
+          if (state.filters.size > 0) {
             const tags = Array.isArray(s.tags) ? s.tags : [];
-            if (!tags.includes(state.filter)) return false;
+            const checks = [...state.filters].map((f) => {
+              if (f === "honmei_taikou") return markInfo.mark === "◎" || markInfo.mark === "〇";
+              return tags.includes(f);
+            });
+            const matched = state.filterMode === "and" ? checks.every(Boolean) : checks.some(Boolean);
+            if (!matched) return false;
           }
           if (!q) return true;
           return String(s.name || "").toLowerCase().includes(q) || String(s.code || "").toLowerCase().includes(q);
@@ -629,7 +640,7 @@
         `⑩地合い:${ac.market_strong ? "○" : "×"}`
       ].join(" / ");
 
-            const checksHtml = MANUAL_ITEMS.map((item) => {
+      const checksHtml = MANUAL_ITEMS.map((item) => {
         const checked = !!scoreInfo.checks[item.key];
         let helper = "";
         if (item.key === "bid_thick") {
@@ -644,7 +655,7 @@
             </span>`;
         }
         return `
-          <label class="check-item" style="width:100%;">
+          <label class="check-item">
             <input type="checkbox" class="manual-cb" data-code="${esc(s.code)}" data-key="${item.key}" ${checked ? "checked" : ""} />
             <span>${esc(item.label)}</span>
             ${helper}
@@ -690,7 +701,7 @@
           <a class="ext-link primary" href="${esc(yahooUrl)}" target="_blank" rel="noopener noreferrer">Yahoo!ファイナンス</a>
           <a class="ext-link" href="${esc(kabutanUrl)}" target="_blank" rel="noopener noreferrer">株探</a>
         </div>
-        <div class="hint">手動チェックと印の上書きはこの端末（iPhone）に自動保存されます。</div>
+        <div class="hint">⑥⑦は当日朝〜ザラ場中にSBI証券アプリで確認し、手動チェックと印の上書きはiPhoneに保存されます。</div>
       `;
 
       const win = $("floatWin");
@@ -733,11 +744,42 @@
       head.addEventListener("pointercancel", stop);
     })();
 
+    function syncFilterChips() {
+      const hasAny = state.filters.size > 0;
+      document.querySelectorAll(".chip").forEach((c) => {
+        const f = c.dataset.filter;
+        if (f === "all") c.classList.toggle("active", !hasAny);
+        else c.classList.toggle("active", state.filters.has(f));
+      });
+    }
+
+    function syncModeBtn() {
+      const btn = $("modeBtn");
+      const isAnd = state.filterMode === "and";
+      btn.textContent = isAnd ? "AND" : "OR";
+      btn.classList.toggle("mode-and", isAnd);
+    }
+
     $("filters").addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
-      state.filter = btn.dataset.filter;
-      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+      const f = btn.dataset.filter;
+
+      if (f === "all") {
+        state.filters.clear();
+      } else if (state.filters.has(f)) {
+        state.filters.delete(f);
+      } else {
+        state.filters.add(f);
+      }
+
+      syncFilterChips();
+      renderTable();
+    });
+
+    $("modeBtn").addEventListener("click", () => {
+      state.filterMode = state.filterMode === "or" ? "and" : "or";
+      syncModeBtn();
       renderTable();
     });
 
@@ -791,6 +833,7 @@
       win.style.top = "72px";
     });
 
+    syncModeBtn();
     loadStorage();
     loadData();
   </script>
