@@ -305,7 +305,16 @@
       margin-top: 8px;
     }
 
-    .box-title { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .box-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
 
     .check-list { display: flex; flex-direction: column; gap: 7px; }
     .check-item {
@@ -362,6 +371,48 @@
     }
     .ext-link.primary { background: #0284c7; border-color: var(--accent); color: #fff; }
     .hint { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+    details.guide-item {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+    }
+    details.guide-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    details.guide-item summary::-webkit-details-marker { display: none; }
+    .guide-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: auto;
+    }
+    .guide-badge.manual {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .guide-badge.auto {
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .guide-body {
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .guide-good {
+      color: #4ade80;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
   </style>
 </head>
 <body>
@@ -372,6 +423,7 @@
         <div id="meta" class="meta">data.json 読み込み中...</div>
       </div>
       <div class="controls">
+        <button id="guideBtn" class="btn" type="button">？10項目</button>
         <button id="hideOver100kBtn" class="btn" type="button" aria-pressed="false">10万超を非表示</button>
         <button id="hideOverheatedBtn" class="btn" type="button" aria-pressed="false">過熱注意を非表示</button>
         <button id="modeBtn" class="btn" type="button" title="複数条件の判定切替">OR</button>
@@ -429,6 +481,69 @@
       { key: "bid_thick", label: "⑥ 買い板が厚い" },
       { key: "market_buy", label: "⑦ 成行買いが優勢" },
       { key: "good_news", label: "⑧ 好材料・ニュース" }
+    ];
+
+    const SCORE_GUIDE = [
+      {
+        num: "①", key: "vol_surge", type: "自動",
+        title: "出来高急増",
+        good: "普段（20日平均）の2倍以上が目安",
+        desc: "たくさんの投資家が注目してお金が集まっているサイン。デイトレでは値動きと約定のしやすさに直結します。"
+      },
+      {
+        num: "②", key: "turnover_up", type: "自動",
+        title: "売買代金が大きい",
+        good: "1日5億円以上が安心ライン",
+        desc: "売りたいときにすぐ売れるか（流動性）の目安。代金が少なすぎると、逃げ遅れたときに損失が膨らみやすくなります。"
+      },
+      {
+        num: "③", key: "new_high", type: "自動",
+        title: "直近高値を更新",
+        good: "前日高値や直近高値を上抜け",
+        desc: "これまで売られてきた壁（上値抵抗）を突破し、勢いが上向きになりやすい形です。"
+      },
+      {
+        num: "④", key: "above_vwap", type: "自動",
+        title: "VWAPより上",
+        good: "現在値がVWAPを上回っている",
+        desc: "VWAPはその日の平均約定価格。これより上なら『今日買った人の多くが含み益』なので、買いの勢いが続きやすくなります。"
+      },
+      {
+        num: "⑤", key: "ma_up", type: "自動",
+        title: "5日線が上向き・乖離適温",
+        good: "5日線が上向き＆乖離率 +0〜8%未満",
+        desc: "短期のトレンドが上向きで、かつ『まだ過熱しきっていない』ちょうどいい押し目・初動の状態です。"
+      },
+      {
+        num: "⑥", key: "bid_thick", type: "手動",
+        title: "買い板が厚い",
+        good: "SBI証券アプリの板で、買い注文の株数が優勢",
+        desc: "下に厚い買い注文があると、少し売られても支えられやすくなります。寄り付き前は8:55以降を目安にします。"
+      },
+      {
+        num: "⑦", key: "market_buy", type: "手動",
+        title: "成行買いが優勢",
+        good: "SBI証券アプリの歩み値で、赤い買い（上値買い）が連続",
+        desc: "『今すぐ買いたい』という強い勢いが出ているサイン。板だけでなく実際の約定（歩み値）を見ます。"
+      },
+      {
+        num: "⑧", key: "good_news", type: "手動",
+        title: "好材料・ニュース",
+        good: "株探ニュース等で上方修正・業務提携・テーマ性あり",
+        desc: "上がる明確な理由（材料）があると資金が続きやすくなります。逆に悪材料や決算直前のリスクもここで避けます。"
+      },
+      {
+        num: "⑨", key: "sector_up", type: "自動",
+        title: "同じ業種（セクター）が強い",
+        good: "業種平均がプラス（資金がそのテーマに向かっている）",
+        desc: "1銘柄だけよりも、同じ業界の株がそろって上がっている日のほうが追い風になりやすいです。"
+      },
+      {
+        num: "⑩", key: "market_strong", type: "自動",
+        title: "地合い（日経平均）が堅調",
+        good: "日経平均がプラス、または底堅い動き",
+        desc: "相場全体が下がっている日は、良い銘柄でも引きずられて下がりやすいため、全体の空気感を確認します。"
+      }
     ];
 
     const GLOSSARY = {
@@ -655,6 +770,48 @@
       }).join("");
     }
 
+    function openScoreGuideWindow(focusKey = null) {
+      $("floatTitle").textContent = "スコア10項目の見方（好条件の目安）";
+      const itemsHtml = SCORE_GUIDE.map((g) => {
+        const isOpen = focusKey ? g.key === focusKey : false;
+        const badgeCls = g.type === "手動" ? "manual" : "auto";
+        return `
+          <details class="guide-item" ${isOpen ? "open" : ""}>
+            <summary>
+              <span>${esc(g.num)} ${esc(g.title)}</span>
+              <span class="guide-badge ${badgeCls}">${esc(g.type)}</span>
+            </summary>
+            <div class="guide-body">
+              <div class="guide-good">好条件：${esc(g.good)}</div>
+              <div>${esc(g.desc)}</div>
+            </div>
+          </details>
+        `;
+      }).join("");
+
+      const backBtn = state.activeCode
+        ? `<button type="button" class="override-btn" id="backToStockBtn" style="margin-bottom:8px;">← 銘柄詳細に戻る</button>`
+        : "";
+
+      $("floatBody").innerHTML = `
+        ${backBtn}
+        <div class="hint" style="margin-top:0; margin-bottom:8px;">各項目をタップすると、意味と好条件の目安が開きます（◎5点以上 / 〇4点 / △3点 / ×2点以下）。</div>
+        ${itemsHtml}
+        <div class="box">
+          <div class="box-title">安全装置（強制 × の条件）</div>
+          <div style="font-size:12px;">決算が5日以内、または RSI が 75 以上の銘柄は、点数が5点以上でも強制的に「×」になります。</div>
+        </div>
+      `;
+
+      const win = $("floatWin");
+      if (!win.classList.contains("open")) {
+        win.style.left = "";
+        win.style.top = "72px";
+        win.style.right = "14px";
+        win.classList.add("open");
+      }
+    }
+
     function openDetailWindow(code, metricKey = null) {
       const s = state.stocks.find((x) => String(x.code) === String(code));
       if (!s) return;
@@ -714,7 +871,7 @@
 
       const metricBlock = info ? `
         <div class="box">
-          <div class="box-title">指標解説：${esc(info.label)}</div>
+          <div class="box-title"><span>指標解説：${esc(info.label)}</span></div>
           <div>${esc(info.desc)}</div>
           <div class="verdict">${esc(info.judge(s))}</div>
         </div>
@@ -724,12 +881,15 @@
       $("floatBody").innerHTML = `
         ${metricBlock}
         <div class="box">
-          <div class="box-title">スコア内訳（自動 ${scoreInfo.autoScore} + 手動 ${scoreInfo.manualScore} = ${scoreInfo.total}/10）</div>
+          <div class="box-title">
+            <span>スコア内訳（自動 ${scoreInfo.autoScore} + 手動 ${scoreInfo.manualScore} = ${scoreInfo.total}/10）</span>
+            <button type="button" class="override-btn" id="openGuideInlineBtn" style="padding:2px 7px; font-size:10.5px;">？10項目の見方</button>
+          </div>
           <div class="muted" style="font-size:11px;">${esc(autoSummary)}</div>
           <div class="check-list" style="margin-top:8px;">${checksHtml}</div>
         </div>
         <div class="box">
-          <div class="box-title">印の手動上書き</div>
+          <div class="box-title"><span>印の手動上書き</span></div>
           <div class="override-row">${overrideHtml}</div>
         </div>
         <div class="kv-grid">
@@ -827,6 +987,8 @@
       renderTable();
     });
 
+    $("guideBtn").addEventListener("click", () => openScoreGuideWindow(null));
+
     $("hideOver100kBtn").addEventListener("click", () => {
       state.hideOver100k = !state.hideOver100k;
       saveStorage();
@@ -877,7 +1039,15 @@
     });
 
     $("floatBody").addEventListener("click", (e) => {
-      const btn = e.target.closest(".override-btn");
+      if (e.target.closest("#openGuideInlineBtn")) {
+        openScoreGuideWindow(null);
+        return;
+      }
+      if (e.target.closest("#backToStockBtn")) {
+        if (state.activeCode) openDetailWindow(state.activeCode, state.activeMetric);
+        return;
+      }
+      const btn = e.target.closest(".override-btn[data-code]");
       if (!btn) return;
       const code = btn.dataset.code;
       const val = btn.dataset.val;
