@@ -615,6 +615,8 @@
       const encodedCode = encodeURIComponent(String(s.code || ""));
       const yahooUrl = `https://finance.yahoo.co.jp/quote/${encodedCode}.T`;
       const kabutanUrl = `https://kabutan.jp/stock/?code=${encodedCode}`;
+      const kabutanNewsUrl = `https://kabutan.jp/stock/news?code=${encodedCode}`;
+      const yahooNewsUrl = `https://finance.yahoo.co.jp/quote/${encodedCode}.T/news`;
 
       const ac = s.auto_checks || {};
       const autoSummary = [
@@ -627,12 +629,25 @@
         `⑩地合い:${ac.market_strong ? "○" : "×"}`
       ].join(" / ");
 
-      const checksHtml = MANUAL_ITEMS.map((item) => {
+            const checksHtml = MANUAL_ITEMS.map((item) => {
         const checked = !!scoreInfo.checks[item.key];
+        let helper = "";
+        if (item.key === "bid_thick") {
+          helper = `<span class="muted" style="font-size:10.5px; margin-left:auto;">SBIアプリ板</span>`;
+        } else if (item.key === "market_buy") {
+          helper = `<span class="muted" style="font-size:10.5px; margin-left:auto;">SBI歩み値</span>`;
+        } else if (item.key === "good_news") {
+          helper = `
+            <span style="margin-left:auto; display:inline-flex; gap:4px;">
+              <a class="ext-link" style="padding:2px 6px; font-size:10.5px;" href="${esc(kabutanNewsUrl)}" target="_blank" rel="noopener noreferrer">株探ニュース</a>
+              <a class="ext-link" style="padding:2px 6px; font-size:10.5px;" href="${esc(yahooNewsUrl)}" target="_blank" rel="noopener noreferrer">Y!ニュース</a>
+            </span>`;
+        }
         return `
-          <label class="check-item">
+          <label class="check-item" style="width:100%;">
             <input type="checkbox" class="manual-cb" data-code="${esc(s.code)}" data-key="${item.key}" ${checked ? "checked" : ""} />
             <span>${esc(item.label)}</span>
+            ${helper}
           </label>
         `;
       }).join("");
