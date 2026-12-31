@@ -478,7 +478,7 @@
       return { autoScore, manualScore, total, checks };
     }
 
-    function getMarkInfo(s, total) {
+        function getMarkInfo(s, total) {
       const override = state.markOverrides[s.code];
       const rankMap = { "◎": 4, "〇": 3, "△": 2, "×": 1 };
       const clsMap = { "◎": "mark-honmei", "〇": "mark-taikou", "△": "mark-renshita", "×": "mark-x" };
@@ -487,19 +487,21 @@
         return { mark: override, cls: clsMap[override], rank: rankMap[override], overridden: true };
       }
 
-      const turnover = Number(s.turnover_oku ?? 0);
       const rsi = s.rsi_14 != null ? Number(s.rsi_14) : null;
 
+      // 安全装置（決算直前・RSI75以上は強制的に ×）
       if (s.earnings_warning || (rsi !== null && rsi >= 75)) {
         return { mark: "×", cls: "mark-x", rank: 1, overridden: false };
       }
-      if (total >= 8 && turnover >= 5) {
+
+      // ご指定の基準（◎5点以上 / 〇4点 / △3点 / ×2点以下）
+      if (total >= 5) {
         return { mark: "◎", cls: "mark-honmei", rank: 4, overridden: false };
       }
-      if (total >= 6) {
+      if (total === 4) {
         return { mark: "〇", cls: "mark-taikou", rank: 3, overridden: false };
       }
-      if (total >= 4) {
+      if (total === 3) {
         return { mark: "△", cls: "mark-renshita", rank: 2, overridden: false };
       }
       return { mark: "×", cls: "mark-x", rank: 1, overridden: false };
