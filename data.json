@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-31 17:06:06 JST",
+  "updated_at_jst": "2027-01-02 00:41:36 JST",
   "market_strong": true,
   "nikkei_change_pct": 0.5,
   "stocks": [
@@ -27,7 +27,7 @@
       "take_profit": 260.4,
       "stop_loss": 256.8,
       "earnings_date": "2027-02-09",
-      "earnings_days_left": 40,
+      "earnings_days_left": 38,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -71,7 +71,7 @@
       "take_profit": 743.1,
       "stop_loss": 731.6,
       "earnings_date": "2027-02-04",
-      "earnings_days_left": 35,
+      "earnings_days_left": 33,
       "earnings_warning": false,
       "tags": [
         "volume_surge",
@@ -117,7 +117,7 @@
       "take_profit": 502.3,
       "stop_loss": 483.1,
       "earnings_date": "2027-01-28",
-      "earnings_days_left": 28,
+      "earnings_days_left": 26,
       "earnings_warning": false,
       "tags": [
         "overheated",
@@ -161,7 +161,7 @@
       "take_profit": 118.7,
       "stop_loss": 97.2,
       "earnings_date": "2027-02-12",
-      "earnings_days_left": 43,
+      "earnings_days_left": 41,
       "earnings_warning": false,
       "tags": [
         "overheated",
@@ -382,7 +382,7 @@
       "take_profit": 1058.1,
       "stop_loss": 988.8,
       "earnings_date": "2027-03-12",
-      "earnings_days_left": 71,
+      "earnings_days_left": 69,
       "earnings_warning": false,
       "tags": [
         "turnover_5oku_up"
@@ -458,7 +458,7 @@
       "ma5_div_pct": 5.88,
       "per": 15.7,
       "pbr": 4.63,
-      "vwap": 394.97,
+      "vwap": 395.0,
       "vwap_position": "above",
       "vwap_source": "intraday_5m",
       "prev_high": 413.0,
@@ -668,7 +668,7 @@
       "ma5_div_pct": 12.88,
       "per": null,
       "pbr": 17.84,
-      "vwap": 315.06,
+      "vwap": 308.47,
       "vwap_position": "below",
       "vwap_source": "intraday_5m",
       "prev_high": 316.0,
@@ -713,7 +713,7 @@
       "ma5_div_pct": 3.36,
       "per": null,
       "pbr": 1.0,
-      "vwap": 163.78,
+      "vwap": 163.77,
       "vwap_position": "below",
       "vwap_source": "intraday_5m",
       "prev_high": 185.0,
@@ -765,7 +765,7 @@
       "take_profit": 189.2,
       "stop_loss": 186.5,
       "earnings_date": "2027-02-04",
-      "earnings_days_left": 35,
+      "earnings_days_left": 33,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -797,7 +797,7 @@
       "vol_ratio": 0.79,
       "rsi_14": 56.9,
       "ma5_div_pct": 0.37,
-      "per": 10.4,
+      "per": 10.5,
       "pbr": 1.11,
       "vwap": 1428.33,
       "vwap_position": "near",
@@ -809,7 +809,7 @@
       "take_profit": 1444.3,
       "stop_loss": 1418.7,
       "earnings_date": "2027-02-02",
-      "earnings_days_left": 33,
+      "earnings_days_left": 31,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -840,7 +840,7 @@
       "vol_ratio": 0.96,
       "rsi_14": 43.1,
       "ma5_div_pct": 0.69,
-      "per": 12.6,
+      "per": 12.5,
       "pbr": 0.77,
       "vwap": 2809.1,
       "vwap_position": "near",
@@ -852,7 +852,7 @@
       "take_profit": 2836.8,
       "stop_loss": 2790.8,
       "earnings_date": "2027-02-04",
-      "earnings_days_left": 35,
+      "earnings_days_left": 33,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -896,7 +896,7 @@
       "take_profit": 2738.6,
       "stop_loss": 2689.8,
       "earnings_date": "2027-02-01",
-      "earnings_days_left": 32,
+      "earnings_days_left": 30,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -931,7 +931,7 @@
       "ma5_div_pct": 1.05,
       "per": 9.6,
       "pbr": 0.88,
-      "vwap": 2843.26,
+      "vwap": 2843.24,
       "vwap_position": "near",
       "vwap_source": "intraday_5m",
       "prev_high": 2826.5,
@@ -941,7 +941,7 @@
       "take_profit": 2874.6,
       "stop_loss": 2823.4,
       "earnings_date": "2027-01-29",
-      "earnings_days_left": 29,
+      "earnings_days_left": 27,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -976,7 +976,7 @@
       "ma5_div_pct": 1.21,
       "per": 12.7,
       "pbr": 1.34,
-      "vwap": 7216.84,
+      "vwap": 7216.75,
       "vwap_position": "near",
       "vwap_source": "intraday_5m",
       "prev_high": 7166.0,
@@ -986,7 +986,7 @@
       "take_profit": 7298.8,
       "stop_loss": 7179.7,
       "earnings_date": "2027-02-03",
-      "earnings_days_left": 34,
+      "earnings_days_left": 32,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -1019,7 +1019,7 @@
       "ma5_div_pct": 1.25,
       "per": 19.5,
       "pbr": 1.28,
-      "vwap": 6274.6,
+      "vwap": 6274.63,
       "vwap_position": "near",
       "vwap_source": "intraday_5m",
       "prev_high": 6210.0,
@@ -1029,7 +1029,7 @@
       "take_profit": 6331.2,
       "stop_loss": 6228.7,
       "earnings_date": "2027-02-01",
-      "earnings_days_left": 32,
+      "earnings_days_left": 30,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -1072,7 +1072,7 @@
       "take_profit": 2094.2,
       "stop_loss": 2067.9,
       "earnings_date": "2027-02-04",
-      "earnings_days_left": 35,
+      "earnings_days_left": 33,
       "earnings_warning": false,
       "tags": [
         "volume_surge",
@@ -1118,7 +1118,7 @@
       "take_profit": 6323.6,
       "stop_loss": 6148.2,
       "earnings_date": "2027-02-08",
-      "earnings_days_left": 39,
+      "earnings_days_left": 37,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -1162,7 +1162,7 @@
       "take_profit": 1278.9,
       "stop_loss": 1255.5,
       "earnings_date": "2027-02-10",
-      "earnings_days_left": 41,
+      "earnings_days_left": 39,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -1196,7 +1196,7 @@
       "ma5_div_pct": 4.51,
       "per": 11.9,
       "pbr": 2.68,
-      "vwap": 2023.21,
+      "vwap": 2023.22,
       "vwap_position": "above",
       "vwap_source": "intraday_5m",
       "prev_high": 1998.0,
@@ -1206,7 +1206,7 @@
       "take_profit": 2085.4,
       "stop_loss": 2002.3,
       "earnings_date": "2027-02-09",
-      "earnings_days_left": 40,
+      "earnings_days_left": 38,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -1249,7 +1249,7 @@
       "take_profit": 277.9,
       "stop_loss": 267.5,
       "earnings_date": "2027-02-11",
-      "earnings_days_left": 42,
+      "earnings_days_left": 40,
       "earnings_warning": false,
       "tags": [
         "pbr_under_1",
@@ -1292,7 +1292,7 @@
       "take_profit": 315.7,
       "stop_loss": 307.8,
       "earnings_date": "2027-02-05",
-      "earnings_days_left": 36,
+      "earnings_days_left": 34,
       "earnings_warning": false,
       "tags": [
         "pbr_under_1",
@@ -1335,7 +1335,7 @@
       "take_profit": 534.9,
       "stop_loss": 524.9,
       "earnings_date": "2027-02-04",
-      "earnings_days_left": 35,
+      "earnings_days_left": 33,
       "earnings_warning": false,
       "tags": [
         "turnover_5oku_up"
@@ -1377,7 +1377,7 @@
       "take_profit": 611.0,
       "stop_loss": 593.7,
       "earnings_date": "2027-02-12",
-      "earnings_days_left": 43,
+      "earnings_days_left": 41,
       "earnings_warning": false,
       "tags": [
         "overheated",
@@ -1420,7 +1420,7 @@
       "take_profit": 476.1,
       "stop_loss": 458.7,
       "earnings_date": "2027-02-10",
-      "earnings_days_left": 41,
+      "earnings_days_left": 39,
       "earnings_warning": false,
       "tags": [
         "turnover_5oku_up"
@@ -1462,7 +1462,7 @@
       "take_profit": 350.4,
       "stop_loss": 344.4,
       "earnings_date": "2027-02-05",
-      "earnings_days_left": 36,
+      "earnings_days_left": 34,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -1505,7 +1505,7 @@
       "take_profit": 1723.8,
       "stop_loss": 1692.7,
       "earnings_date": "2027-02-01",
-      "earnings_days_left": 32,
+      "earnings_days_left": 30,
       "earnings_warning": false,
       "tags": [
         "uptrend",
@@ -1536,10 +1536,10 @@
       "vol_ratio": 1.84,
       "rsi_14": 70.8,
       "ma5_div_pct": 5.24,
-      "per": 9.6,
+      "per": 10.0,
       "pbr": 0.96,
-      "vwap": 7568.37,
-      "vwap_position": "near",
+      "vwap": 7546.83,
+      "vwap_position": "above",
       "vwap_source": "intraday_5m",
       "prev_high": 7316.0,
       "prev_low": 7133.0,
@@ -1548,7 +1548,7 @@
       "take_profit": 7664.1,
       "stop_loss": 7525.7,
       "earnings_date": "2027-02-03",
-      "earnings_days_left": 34,
+      "earnings_days_left": 32,
       "earnings_warning": false,
       "tags": [
         "volume_surge",
@@ -1561,14 +1561,14 @@
         "vol_surge": true,
         "turnover_up": true,
         "new_high": true,
-        "above_vwap": false,
+        "above_vwap": true,
         "ma_up": true,
         "market_strong": true
       },
-      "score_auto_base": 5,
+      "score_auto_base": 6,
       "sector_avg_pct": 2.56,
       "sector_up": true,
-      "score_auto": 6
+      "score_auto": 7
     },
     {
       "code": "9104",
@@ -1594,7 +1594,7 @@
       "take_profit": 2622.7,
       "stop_loss": 2567.4,
       "earnings_date": "2027-02-05",
-      "earnings_days_left": 36,
+      "earnings_days_left": 34,
       "earnings_warning": false,
       "tags": [
         "volume_surge",
@@ -1640,7 +1640,7 @@
       "take_profit": 3590.8,
       "stop_loss": 3514.1,
       "earnings_date": "2027-02-02",
-      "earnings_days_left": 33,
+      "earnings_days_left": 31,
       "earnings_warning": false,
       "tags": [
         "volume_surge",
