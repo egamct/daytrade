@@ -1,6 +1,7 @@
 import json
 import time
 from datetime import datetime, timezone, timedelta
+from pathlib import Path
 import numpy as np
 import yfinance as yf
 
@@ -237,6 +238,39 @@ def fetch_one(item, market_strong):
     }
 
 
+def _calc_auto_mark(stock: dict) -> str:
+    score_auto = int(stock.get("score_auto") or stock.get("score_auto_base") or 0)
+    rsi = stock.get("rsi_14")
+    earnings_warning = bool(stock.get("earnings_warning"))
+    if earnings_warning or (rsi is not None and float(rsi) >= 75):
+        return "×"
+    if score_auto >= 5:
+        return "◎"
+    if score_auto == 4:
+        return "〇"
+    if score_auto == 3:
+        return "△"
+    return "×"
+
+
+def save_daily_history(payload: dict) -> Path:
+    for s in payload.get("stocks", []):
+        s["mark_auto"] = _calc_auto_mark(s)
+
+    jst_now = datetime.now(JST)
+    history_date = jst_now.strftime("%Y-%m-%d")
+    payload["history_date_jst"] = history_date
+
+    history_dir = Path("history")
+    history_dir.mkdir(exist_ok=True)
+    out_path = history_dir / f"{history_date}.json"
+    out_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return out_path
+
+
 def main():
     market_strong, nikkei_pct = fetch_market_strong()
     rows = []
@@ -280,7 +314,8 @@ def main():
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Saved {len(rows)} stocks.")
+    history_path = save_daily_history(payload)
+    print(f"Saved {len(rows)} stocks. History: {history_path}")
 
 
 if __name__ == "__main__":
